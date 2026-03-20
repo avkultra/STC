@@ -1,0 +1,12 @@
+debug/datacontroller.o
+debug/database.o
+debug/progressdlg.o
+debug/main.o
+debug/mainwindow.o
+debug/tabledatamodel.o
+debug/qrc_qmake_qmake_qm_files.o
+debug/moc_datacontroller.o
+debug/moc_database.o
+debug/moc_progressdlg.o
+debug/moc_mainwindow.o
+debug/moc_tabledatamodel.o

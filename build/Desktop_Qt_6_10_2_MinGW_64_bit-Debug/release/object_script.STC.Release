@@ -1,0 +1,12 @@
+release/datacontroller.o
+release/database.o
+release/progressdlg.o
+release/main.o
+release/mainwindow.o
+release/tabledatamodel.o
+release/qrc_qmake_qmake_qm_files.o
+release/moc_datacontroller.o
+release/moc_database.o
+release/moc_progressdlg.o
+release/moc_mainwindow.o
+release/moc_tabledatamodel.o
