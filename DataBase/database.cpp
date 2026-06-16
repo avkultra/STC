@@ -50,9 +50,9 @@ bool CDatabase::createTables()
         "text_editor TEXT,"
         "file_formats TEXT,"
         "encoding TEXT,"
-        "has_intellisense TEXT,"
-        "has_plugins TEXT,"
-        "can_compile TEXT,"
+        "has_intellisense INTEGER DEFAULT 0,"
+        "has_plugins INTEGER DEFAULT 0,"
+        "can_compile INTEGER DEFAULT 0,"
         "source_file TEXT,"
         "source_type TEXT,"
         "created_at DATETIME DEFAULT CURRENT_TIMESTAMP"
@@ -99,9 +99,9 @@ QVector<TDataRecord> CDatabase::getAllRecords()
             record.str_texteditor = query.value("text_editor").toString();
             record.str_fileformats = query.value("file_formats").toString();
             record.str_encoding = query.value("encoding").toString();
-            record.str_hasintellisense = query.value("has_intellisense").toString();
-            record.str_hasplugins = query.value("has_plugins").toString();
-            record.str_cancompile = query.value("can_compile").toString();
+            record.b_hasIntellisense = query.value("has_intellisense").toBool();
+            record.b_hasPlugins = query.value("has_plugins").toBool();
+            record.b_canCompile = query.value("can_compile").toBool();
             record.str_sourceFile = query.value("source_file").toString();
             record.str_sourceType = query.value("source_type").toString();
 
@@ -132,9 +132,9 @@ bool CDatabase::insertRecord(const TDataRecord &record)
     query.bindValue(":text_editor", record.str_texteditor);
     query.bindValue(":file_formats", record.str_fileformats);
     query.bindValue(":encoding", record.str_encoding);
-    query.bindValue(":has_intellisense", record.str_hasintellisense);
-    query.bindValue(":has_plugins", record.str_hasplugins);
-    query.bindValue(":can_compile", record.str_cancompile);
+    query.bindValue(":has_intellisense", record.b_hasIntellisense ? 1 : 0);
+    query.bindValue(":has_plugins", record.b_hasPlugins ? 1 : 0);
+    query.bindValue(":can_compile", record.b_canCompile ? 1 : 0);
     query.bindValue(":source_file", record.str_sourceFile);
     query.bindValue(":source_type", record.str_sourceType);
 
@@ -174,9 +174,9 @@ bool CDatabase::updateRecord(const TDataRecord &record)
     query.bindValue(":text_editor", record.str_texteditor);
     query.bindValue(":file_formats", record.str_fileformats);
     query.bindValue(":encoding", record.str_encoding);
-    query.bindValue(":has_intellisense", record.str_hasintellisense);
-    query.bindValue(":has_plugins", record.str_hasplugins);
-    query.bindValue(":can_compile", record.str_cancompile);
+    query.bindValue(":has_intellisense", record.b_hasIntellisense ? 1 : 0);
+    query.bindValue(":has_plugins", record.b_hasPlugins ? 1 : 0);
+    query.bindValue(":can_compile", record.b_canCompile ? 1 : 0);
     query.bindValue(":source_file", record.str_sourceFile);
     query.bindValue(":source_type", record.str_sourceType);
 

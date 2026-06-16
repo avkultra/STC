@@ -8,20 +8,18 @@
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
 #include <QDebug>
-#include "DataBase/database.h"
+#include "DataBase\database.h"
 
 //! @brief
 //! Парсеры файлов JSon и Xml
 
 namespace JsonParser
 {
-    inline QString boolToString(const QJsonValue& value)
+    inline bool jsonToBool(const QJsonValue& value)
     {
         if (value.isBool())
-        {
-            return value.toBool() ? "true" : "false";
-        }
-        return "false";
+            return value.toBool();
+        return stringToBool(value.toString());
     }
 
     inline QVector<TDataRecord> parseFile(const QString& filePath)
@@ -56,9 +54,9 @@ namespace JsonParser
                     record.str_texteditor = obj.value("texteditor").toString();
                     record.str_fileformats = obj.value("fileformats").toString();
                     record.str_encoding = obj.value("encoding").toString();
-                    record.str_hasintellisense = obj.value("hasintellisense").toString();
-                    record.str_hasplugins = obj.value("hasplugins").toString();
-                    record.str_cancompile = obj.value("cancompile").toString();
+                    record.b_hasIntellisense = jsonToBool(obj.value("hasintellisense"));
+                    record.b_hasPlugins = jsonToBool(obj.value("hasplugins"));
+                    record.b_canCompile = jsonToBool(obj.value("cancompile"));
                     record.str_sourceFile = QFileInfo(filePath).fileName();
                     record.str_sourceType = "json";
                     records.append(record);
@@ -76,9 +74,9 @@ namespace JsonParser
                 record.str_texteditor = obj.value("texteditor").toString();
                 record.str_fileformats = obj.value("fileformats").toString();
                 record.str_encoding = obj.value("encoding").toString();
-                record.str_hasintellisense = boolToString(obj.value("hasintellisense"));
-                record.str_hasplugins = boolToString(obj.value("hasplugins"));
-                record.str_cancompile = boolToString(obj.value("cancompile"));
+                record.b_hasIntellisense = jsonToBool(obj.value("hasintellisense"));
+                record.b_hasPlugins = jsonToBool(obj.value("hasplugins"));
+                record.b_canCompile = jsonToBool(obj.value("cancompile"));
                 record.str_sourceFile = QFileInfo(filePath).fileName();
                 record.str_sourceType = "json";
                 records.append(record);
@@ -96,9 +94,9 @@ namespace JsonParser
         obj.insert("texteditor", record.str_texteditor);
         obj.insert("fileformats", record.str_fileformats);
         obj.insert("encoding", record.str_encoding);
-        obj.insert("hasintellisense", record.str_hasintellisense);
-        obj.insert("hasplugins", record.str_hasplugins);
-        obj.insert("cancompile", record.str_cancompile);
+        obj.insert("hasintellisense", record.b_hasIntellisense);
+        obj.insert("hasplugins", record.b_hasPlugins);
+        obj.insert("cancompile", record.b_canCompile);
         obj.insert("sourcefile", record.str_sourceFile);
         obj.insert("sourcetype", record.str_sourceType);
 
@@ -154,15 +152,15 @@ namespace XmlParser
                 }
                 else if (currentElement == "hasintellisense")
                 {
-                    currentRecord.str_hasintellisense = text;
+                    currentRecord.b_hasIntellisense = stringToBool(text);
                 }
                 else if (currentElement == "hasplugins")
                 {
-                    currentRecord.str_hasplugins = text;
+                    currentRecord.b_hasPlugins = stringToBool(text);
                 }
                 else if (currentElement == "cancompile")
                 {
-                    currentRecord.str_cancompile = text;
+                    currentRecord.b_canCompile = stringToBool(text);
                 }
             }
             else if (token == QXmlStreamReader::EndElement)
@@ -200,9 +198,9 @@ namespace XmlParser
         xml.writeTextElement("text_editor", record.str_texteditor);
         xml.writeTextElement("file_formats", record.str_fileformats);
         xml.writeTextElement("encoding", record.str_encoding);
-        xml.writeTextElement("has_intellisense", record.str_hasintellisense);
-        xml.writeTextElement("has_plugins", record.str_hasplugins);
-        xml.writeTextElement("can_compile", record.str_cancompile);
+        xml.writeTextElement("has_intellisense", record.b_hasIntellisense ? "true" : "false");
+        xml.writeTextElement("has_plugins", record.b_hasPlugins ? "true" : "false");
+        xml.writeTextElement("can_compile", record.b_canCompile ? "true" : "false");
         xml.writeTextElement("source_file", record.str_sourceFile);
         xml.writeTextElement("source_type", record.str_sourceType);
         xml.writeEndElement();

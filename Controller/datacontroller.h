@@ -5,9 +5,9 @@
 #include <QThread>
 #include <QFuture>
 #include <QtConcurrent>
-#include "DataBase/database.h"
-#include "Model/tabledatamodel.h"
-#include "Util/parser.h"
+#include "DataBase\database.h"
+#include "Model\tabledatamodel.h"
+#include "Util\parser.h"
 
 /**
  * @class CImportWorker
@@ -61,8 +61,10 @@ public slots:
      */
     void importFiles(const QStringList& filePaths)
     {
-        int successCount = 0;
-        int errorCount = 0;
+        int successFiles = 0;
+        int errorFileCount = 0;
+        int totalSuccessRecords = 0;
+        int totalErrorRecords = 0;
         QStringList errorFiles;
 
         for (const QString& filePath : filePaths)
@@ -86,40 +88,54 @@ public slots:
                     throw std::runtime_error("Неподдерживаемый формат файла");
                 }
 
-                // Сохраняем записи в БД
+                int recSuccess = 0, recError = 0;
                 for (int i = 0; i < records.size(); ++i)
                 {
                     const TDataRecord& record = records.at(i);
                     if (m_db->insertRecord(record))
                     {
-                        successCount++;
+                        recSuccess++;
                     }
                     else
                     {
-                        errorCount++;
+                        recError++;
                     }
                 }
 
-                emit fileProcessed(fileInfo.fileName(), true, "");
+                totalSuccessRecords += recSuccess;
+                totalErrorRecords += recError;
+
+                if (recError > 0)
+                {
+                    errorFileCount++;
+                    errorFiles.append(fileInfo.fileName());
+                }
+                else
+                {
+                    successFiles++;
+                }
+
+                emit fileProcessed(fileInfo.fileName(), recError == 0, "");
             }
             catch (const std::exception& ex)
             {
-                errorCount++;
+                errorFileCount++;
+                totalErrorRecords++;
                 errorFiles.append(fileInfo.fileName());
                 emit fileProcessed(fileInfo.fileName(), false, ex.what());
             }
 
-            emit progress(successCount, errorCount, errorFiles);
+            emit progress(successFiles, errorFileCount, errorFiles);
         }
 
-        emit finished(successCount, errorCount, errorFiles);
+        emit finished(totalSuccessRecords, totalErrorRecords, errorFiles);
     }
 
 signals:
     /**
      * @brief Сигнал о прогрессе импорта
-     * @param successCount Количество успешно импортированных записей
-     * @param errorCount Количество записей с ошибками
+     * @param successCount Количество успешно обработанных файлов
+     * @param errorCount Количество файлов с ошибками
      * @param errorFiles Список файлов, при обработке которых произошли ошибки
      *
      * @details Отправляется после обработки каждого файла
@@ -294,11 +310,12 @@ public:
 signals:
     /**
      * @brief Сигнал о начале импорта
+     * @param totalFiles Общее количество файлов для импорта
      *
      * Испускается перед запуском операции импорта.
      * Рекомендуется использовать для отображения прогресс-диалога.
      */
-    void importStarted();
+    void importStarted(int totalFiles);
 
     /**
      * @brief Внутренний сигнал для запуска импорта в рабочем потоке
@@ -311,8 +328,8 @@ signals:
 
     /**
      * @brief Сигнал о прогрессе импорта
-     * @param successCount Количество успешно импортированных записей
-     * @param errorCount Количество записей с ошибками
+     * @param successCount Количество успешно обработанных файлов
+     * @param errorCount Количество файлов с ошибками
      * @param errorFiles Список файлов с ошибками
      *
      * Испускается после обработки каждого файла.

@@ -18,7 +18,7 @@ public:
 
     void setMaximum(int max);
     void updateProgress(int success, int errors, const QStringList& errorFiles);
-    void complete();
+    void complete(int totalRecords = 0, int totalErrors = 0);
 
 signals:
     void cancelled();

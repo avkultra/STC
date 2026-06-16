@@ -66,11 +66,13 @@ void CProgressDlg::updateProgress(int success, int errors, const QStringList& er
     }
 }
 
-void CProgressDlg::complete()
+void CProgressDlg::complete(int totalRecords, int totalErrors)
 {
     m_progressBar->setValue(m_totalFiles);
     m_cancelButton->setEnabled(false);
     m_statusLabel->setText("Импорт завершен!");
+    m_successLabel->setText(QString("Успешно: %1 записей").arg(totalRecords));
+    m_errorLabel->setText(QString("Ошибок: %1").arg(totalErrors));
 
     QTimer::singleShot(2000, this, &QDialog::accept);
 }

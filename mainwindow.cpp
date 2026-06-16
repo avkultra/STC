@@ -130,9 +130,10 @@ void MainWindow::onClearClicked()
     }
 }
 
-void MainWindow::onImportStarted()
+void MainWindow::onImportStarted(int totalFiles)
 {
     m_progressDialog = new CProgressDlg(this);
+    m_progressDialog->setMaximum(totalFiles);
     connect(m_progressDialog, &CProgressDlg::cancelled, m_controller, []()
     {
 
@@ -152,8 +153,7 @@ void MainWindow::onImportFinished(int totalSuccess, int totalErrors, const QStri
 {
     if (m_progressDialog)
     {
-        m_progressDialog->updateProgress(totalSuccess, totalErrors, errorFiles);
-        m_progressDialog->complete();
+        m_progressDialog->complete(totalSuccess, totalErrors);
         m_progressDialog->deleteLater();
         m_progressDialog = nullptr;
     }

@@ -1,4 +1,4 @@
-#include "Controller/datacontroller.h"
+#include "Controller\datacontroller.h"
 #include <QDir>
 #include <QFileInfo>
 #include <QDebug>
@@ -67,7 +67,7 @@ void CDataController::importFromFolder(const QString& folderPath)
         return;
     }
 
-    emit importStarted();
+    emit importStarted(filePaths.size());
     emit startImport(filePaths);
 }
 

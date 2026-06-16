@@ -19,15 +19,21 @@
  *
  * @see Database
  */
+inline bool stringToBool(const QString& str)
+{
+    QString lower = str.trimmed().toLower();
+    return lower == "true" || lower == "1" || lower == "yes";
+}
+
 struct TDataRecord
 {
-    int i_id;
+    int i_id = 0;
     QString str_texteditor;
     QString str_fileformats;
     QString str_encoding;
-    QString str_hasintellisense;
-    QString str_hasplugins;
-    QString str_cancompile;
+    bool b_hasIntellisense = false;
+    bool b_hasPlugins = false;
+    bool b_canCompile = false;
     QString str_sourceFile;
     QString str_sourceType; // "json" или "xml"
 
@@ -39,9 +45,9 @@ struct TDataRecord
             {"text_editor", str_texteditor},
             {"file_formats", str_fileformats},
             {"encoding", str_encoding},
-            {"has_intellisense", str_hasintellisense},
-            {"has_plugins", str_hasplugins},
-            {"can_compile", str_cancompile},
+            {"has_intellisense", b_hasIntellisense},
+            {"has_plugins", b_hasPlugins},
+            {"can_compile", b_canCompile},
             {"source_file", str_sourceFile},
             {"source_type", str_sourceType}
         };
@@ -54,9 +60,9 @@ struct TDataRecord
         record.str_texteditor = map.value("text_editor").toString();
         record.str_fileformats = map.value("file_formats").toString();
         record.str_encoding = map.value("encoding").toString();
-        record.str_hasintellisense = map.value("has_intellisense").toString();
-        record.str_hasplugins = map.value("has_plugins").toString();
-        record.str_cancompile = map.value("cancompile").toString();
+        record.b_hasIntellisense = stringToBool(map.value("has_intellisense").toString());
+        record.b_hasPlugins = stringToBool(map.value("has_plugins").toString());
+        record.b_canCompile = stringToBool(map.value("cancompile").toString());
         record.str_sourceFile = map.value("source_file").toString();
         record.str_sourceType = map.value("source_type").toString();
         return record;

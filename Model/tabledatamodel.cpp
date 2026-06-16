@@ -51,11 +51,11 @@ QVariant CTableDataModel::data(const QModelIndex& index, int role) const
         case ColEncoding:
             return record.str_encoding;
         case ColHasintellisense:
-            return record.str_hasintellisense;
+            return record.b_hasIntellisense ? tr("Yes") : tr("No");
         case ColHasplugins:
-            return record.str_hasplugins;
+            return record.b_hasPlugins ? tr("Yes") : tr("No");
         case ColCancompile:
-            return record.str_cancompile;
+            return record.b_canCompile ? tr("Yes") : tr("No");
         case ColSourceFile:
             return record.str_sourceFile;
         case ColSourceType:
@@ -131,13 +131,13 @@ bool CTableDataModel::setData(const QModelIndex& index, const QVariant& value, i
             record.str_encoding = value.toString();
             break;
         case ColHasintellisense:
-            record.str_hasintellisense = value.toString();
+            record.b_hasIntellisense = value.toBool();
             break;
         case ColHasplugins:
-            record.str_hasplugins = value.toString();
+            record.b_hasPlugins = value.toBool();
             break;
         case ColCancompile:
-            record.str_cancompile = value.toString();
+            record.b_canCompile = value.toBool();
             break;
         case ColSourceFile:
             record.str_sourceFile = value.toString();

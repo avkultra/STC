@@ -11,9 +11,9 @@
 #include <QMenu>
 #include <QContextMenuEvent>
 #include <QHeaderView>
-#include "Controller/datacontroller.h"
-#include "DataBase/database.h"
-#include "ProgressDialog/progressdlg.h"
+#include "Controller\datacontroller.h"
+#include "DataBase\database.h"
+#include "ProgressDialog\progressdlg.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -36,7 +36,7 @@ protected:
 private slots:
     void onImportClicked();
     void onClearClicked();
-    void onImportStarted();
+    void onImportStarted(int totalFiles);
     void onImportProgress(int success, int errors, const QStringList& errorFiles);
     void onImportFinished(int totalSuccess, int totalErrors, const QStringList& errorFiles);
     void onDataLoaded();

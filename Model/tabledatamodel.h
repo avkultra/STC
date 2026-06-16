@@ -3,7 +3,7 @@
 
 #include <QAbstractTableModel>
 #include <QVector>
-#include "DataBase/database.h"
+#include "DataBase\database.h"
 
 /**
  * @class DataTableModel
